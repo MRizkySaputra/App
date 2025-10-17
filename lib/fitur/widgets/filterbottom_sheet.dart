@@ -112,7 +112,7 @@ class FilterBottomSheet {
                   selected: category == 'Semua',
                   onSelected: (selected){},
                   backgroundColor: Theme.of(context).cardColor,
-                  selectedColor: Theme.of(context).primaryColor.withOpacity(0.2),
+                  selectedColor: Theme.of(context).primaryColor,
                   labelStyle: AppTextStyle.withColor(
                     AppTextStyle.bodyMedium,
                     category == 'Semua'

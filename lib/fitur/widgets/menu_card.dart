@@ -31,7 +31,7 @@ class MenuCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(12),
         boxShadow: [
           BoxShadow(
-            color: isDark ? Colors.black.withOpacity(0.3): Colors.grey.withOpacity(0.1),
+            color: isDark ? Colors.black: Colors.grey,
             spreadRadius: 1,
             blurRadius: 5,
             offset: const Offset(0, 2),

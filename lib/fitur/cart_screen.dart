@@ -2,10 +2,20 @@ import 'package:app_abs/models/menu.dart';
 import 'package:app_abs/utils/app_textstyles.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
+import 'package:intl/intl.dart';
 
 class CartScreen extends StatelessWidget {
   const CartScreen({super.key});
+
+  static final _currencyFormatter = NumberFormat.currency(
+    locale: 'id_ID',
+    symbol: 'Rp',
+    decimalDigits: 0,
+  );
+
+  String _formatCurrency(num price) { 
+    return _currencyFormatter.format(price).replaceAll(' ', ''); 
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -14,16 +24,17 @@ class CartScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          onPressed: ()=> Get.back(),
-          icon: Icon(Icons.arrow_back_ios,
-          color: isDark? Colors.white : Colors.black,
-          ) 
+          onPressed: () => Get.back(),
+          icon: Icon(
+            Icons.arrow_back_ios,
+            color: isDark ? Colors.white : Colors.black,
+          ),
         ),
         title: Text(
           'Keranjang',
           style: AppTextStyle.withColor(
             AppTextStyle.h3,
-            isDark? Colors.white : Colors.black
+            isDark ? Colors.white : Colors.black,
           ),
         ),
       ),
@@ -33,10 +44,8 @@ class CartScreen extends StatelessWidget {
             child: ListView.builder(
               padding: const EdgeInsets.all(16),
               itemCount: menulist.length,
-              itemBuilder: (context, index)=> _buildCartItem(
-                context,
-                menulist[index],
-              ),
+              itemBuilder: (context, index) =>
+                  _buildCartItem(context, menulist[index]),
             ),
           ),
           _buildCartSummery(context),
@@ -45,7 +54,7 @@ class CartScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildCartItem(BuildContext context, Menu menu){
+  Widget _buildCartItem(BuildContext context, Menu menu) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Container(
@@ -55,7 +64,9 @@ class CartScreen extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
-            color: isDark? Colors.black.withOpacity(0.2) : Colors.grey.withOpacity(0.1),
+            color: isDark
+                ? Colors.black
+                : Colors.grey,
             blurRadius: 8,
             offset: const Offset(0, 2),
           ),
@@ -64,7 +75,9 @@ class CartScreen extends StatelessWidget {
       child: Row(
         children: [
           ClipRRect(
-            borderRadius: const BorderRadius.horizontal(left: Radius.circular(16)),
+            borderRadius: const BorderRadius.horizontal(
+              left: Radius.circular(16),
+            ),
             child: Image.asset(
               menu.imageUrl,
               width: 100,
@@ -92,7 +105,8 @@ class CartScreen extends StatelessWidget {
                         ),
                       ),
                       IconButton(
-                        onPressed: ()=> _showDeleteConfirmDialog(context,menu),
+                        onPressed: () =>
+                            _showDeleteConfirmDialog(context, menu),
                         icon: Icon(
                           Icons.delete,
                           color: Color.fromARGB(255, 1, 67, 37),
@@ -105,7 +119,7 @@ class CartScreen extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        '\$${menu.price}',
+                        _formatCurrency(menu.price),
                         style: AppTextStyle.withColor(
                           AppTextStyle.h3,
                           Theme.of(context).primaryColor,
@@ -113,28 +127,30 @@ class CartScreen extends StatelessWidget {
                       ),
                       Container(
                         decoration: BoxDecoration(
-                          color: Theme.of(context).primaryColor.withOpacity(0.1),
+                          color: Theme.of(
+                            context,
+                          ).primaryColor,
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Row(
                           children: [
                             IconButton(
-                              onPressed: (){},
+                              onPressed: () {},
                               icon: Icon(
                                 Icons.remove,
                                 size: 20,
                                 color: Theme.of(context).primaryColor,
-                              )
+                              ),
                             ),
                             Text(
                               '1',
                               style: AppTextStyle.withColor(
                                 AppTextStyle.bodyLarge,
-                                Theme.of(context).primaryColor
+                                Theme.of(context).primaryColor,
                               ),
                             ),
                             IconButton(
-                              onPressed: (){},
+                              onPressed: () {},
                               icon: Icon(
                                 Icons.add,
                                 size: 20,
@@ -148,22 +164,20 @@ class CartScreen extends StatelessWidget {
                   ),
                 ],
               ),
-            )
+            ),
           ),
         ],
       ),
     );
   }
 
-  void _showDeleteConfirmDialog(BuildContext context, Menu menu){
+  void _showDeleteConfirmDialog(BuildContext context, Menu menu) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     Get.dialog(
       AlertDialog(
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         contentPadding: const EdgeInsets.all(24),
         content: Column(
           mainAxisSize: MainAxisSize.min,
@@ -171,8 +185,8 @@ class CartScreen extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: Color.fromARGB(255, 1, 67, 37).withOpacity(0.1),
-                shape: BoxShape.circle
+                color: Color.fromARGB(255, 1, 67, 37),
+                shape: BoxShape.circle,
               ),
               child: Icon(
                 Icons.delete,
@@ -194,7 +208,7 @@ class CartScreen extends StatelessWidget {
               textAlign: TextAlign.center,
               style: AppTextStyle.withColor(
                 AppTextStyle.bodyMedium,
-                isDark? Colors.grey[400]! : Colors.grey[600]!,
+                isDark ? Colors.grey[400]! : Colors.grey[600]!,
               ),
             ),
             const SizedBox(height: 24),
@@ -202,15 +216,15 @@ class CartScreen extends StatelessWidget {
               children: [
                 Expanded(
                   child: OutlinedButton(
-                    onPressed: ()=> Get.back(),
+                    onPressed: () => Get.back(),
                     style: OutlinedButton.styleFrom(
                       padding: const EdgeInsets.symmetric(vertical: 12),
                       side: BorderSide(
-                        color: isDark? Colors.white70 : Colors.black12,
+                        color: isDark ? Colors.white70 : Colors.black12,
                       ),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),
-                      )
+                      ),
                     ),
                     child: Text(
                       'Batal',
@@ -218,13 +232,13 @@ class CartScreen extends StatelessWidget {
                         AppTextStyle.bodyMedium,
                         Theme.of(context).textTheme.bodyLarge!.color!,
                       ),
-                    )
-                  )
+                    ),
+                  ),
                 ),
                 const SizedBox(width: 16),
                 Expanded(
                   child: ElevatedButton(
-                    onPressed: (){
+                    onPressed: () {
                       Get.back();
                     },
                     style: ElevatedButton.styleFrom(
@@ -232,7 +246,7 @@ class CartScreen extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(vertical: 12),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),
-                      )
+                      ),
                     ),
                     child: Text(
                       'Batal',
@@ -240,8 +254,8 @@ class CartScreen extends StatelessWidget {
                         AppTextStyle.bodyMedium,
                         Colors.white,
                       ),
-                    )
-                  )
+                    ),
+                  ),
                 ),
               ],
             ),
@@ -252,17 +266,15 @@ class CartScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildCartSummery(BuildContext context){
+  Widget _buildCartSummery(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
         color: Theme.of(context).cardColor,
-        borderRadius: const BorderRadius.vertical(
-          top: Radius.circular(24),
-        ),
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
+            color: Colors.black,
             blurRadius: 10,
             offset: const Offset(0, -5),
           ),
@@ -277,7 +289,7 @@ class CartScreen extends StatelessWidget {
               Text(
                 'Total (4 barang)',
                 style: AppTextStyle.withColor(
-                  AppTextStyle.bodyMedium, 
+                  AppTextStyle.bodyMedium,
                   Theme.of(context).textTheme.bodyLarge!.color!,
                 ),
               ),
@@ -287,16 +299,14 @@ class CartScreen extends StatelessWidget {
                   AppTextStyle.h2,
                   Theme.of(context).primaryColor,
                 ),
-              )
+              ),
             ],
           ),
           const SizedBox(height: 16),
           SizedBox(
             width: double.infinity,
             child: ElevatedButton(
-              onPressed: (){
-
-              },
+              onPressed: () {},
               style: ElevatedButton.styleFrom(
                 backgroundColor: Theme.of(context).primaryColor,
                 padding: const EdgeInsets.symmetric(vertical: 16),
@@ -312,7 +322,7 @@ class CartScreen extends StatelessWidget {
                 ),
               ),
             ),
-          )
+          ),
         ],
       ),
     );

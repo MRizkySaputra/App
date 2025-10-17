@@ -31,8 +31,8 @@ class SplashScreen extends StatelessWidget {
             end: Alignment.bottomRight,
             colors: [
               Theme.of(context).primaryColor,
-              Theme.of(context).primaryColor.withOpacity(0.8),
-              Theme.of(context).primaryColor.withOpacity(0.6),
+              Theme.of(context).primaryColor,
+              Theme.of(context).primaryColor,
             ],
           ),
         ),
@@ -135,7 +135,7 @@ class SplashScreen extends StatelessWidget {
                       'Signature East Java taste — sweet, savory, and unforgettable',
                       textAlign: TextAlign.center,
                       style: TextStyle(
-                        color: Colors.white.withOpacity(0.9),
+                        color: Colors.white,
                         fontSize: 14,
                         letterSpacing: 2,
                         fontWeight: FontWeight.w300,

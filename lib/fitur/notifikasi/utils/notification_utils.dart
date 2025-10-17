@@ -18,7 +18,7 @@ class NotificationUtils {
   static Color getIconBackgroundColor(BuildContext context, NotificationType type){
     switch(type){
       case NotificationType.order:
-      return Theme.of(context).primaryColor.withOpacity(0.1);
+      return Theme.of(context).primaryColor;
       case NotificationType.delivery:
       return Colors.green[100]!;
       case NotificationType.promo:

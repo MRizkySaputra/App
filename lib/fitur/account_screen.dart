@@ -126,7 +126,7 @@ class AccountScreen extends StatelessWidget {
               borderRadius: BorderRadius.circular(12),
               boxShadow: [
                 BoxShadow(
-                  color: isDark ? Colors.black.withOpacity(0.2) : Colors.grey.withOpacity(0.1),
+                  color: isDark ? Colors.black : Colors.grey,
                   blurRadius: 8,
                   offset: const Offset(0,2),
                 )
@@ -185,7 +185,7 @@ class AccountScreen extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: Theme.of(context).primaryColor.withOpacity(0.1),
+                color: Theme.of(context).primaryColor,
                 shape: BoxShape.circle,
               ),
               child: Icon(

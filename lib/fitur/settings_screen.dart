@@ -127,7 +127,7 @@ class SettingsScreen extends StatelessWidget {
           borderRadius: BorderRadius.circular(12),
           boxShadow: [
             BoxShadow(
-              color: isDark? Colors.black.withOpacity(0.2) : Colors.grey.withOpacity(0.1),
+              color: isDark? Colors.black : Colors.grey,
               blurRadius: 8,
               offset: const Offset(0, 2), 
             ),
@@ -149,7 +149,7 @@ class SettingsScreen extends StatelessWidget {
             value: controller.isDarkMode,
             onChanged: (value)=> controller.toggleTheme(),
             activeThumbColor: Theme.of(context).primaryColor,
-            activeTrackColor: Theme.of(context).primaryColor.withOpacity(0.5),
+            activeTrackColor: Theme.of(context).primaryColor,
           ),
         ),
       ),
@@ -172,7 +172,7 @@ class SettingsScreen extends StatelessWidget {
         borderRadius: BorderRadius.circular(12),
         boxShadow: [
           BoxShadow(
-            color: isDark? Colors.black.withOpacity(0.2) : Colors.grey.withOpacity(0.1),
+            color: isDark? Colors.black : Colors.grey,
             blurRadius: 8,
             offset: const Offset(0, 2),
           ),
@@ -197,7 +197,7 @@ class SettingsScreen extends StatelessWidget {
           value: initialValue,
           onChanged: (value){},
             activeThumbColor: Theme.of(context).primaryColor,
-            activeTrackColor: Theme.of(context).primaryColor.withOpacity(0.5),
+            activeTrackColor: Theme.of(context).primaryColor,
         ),
       ),
     );
@@ -221,7 +221,7 @@ class SettingsScreen extends StatelessWidget {
         borderRadius: BorderRadius.circular(12),
         boxShadow: [
           BoxShadow(
-            color: isDark ? Colors.black.withOpacity(0.2) : Colors.grey.withOpacity(0.1),
+            color: isDark ? Colors.black : Colors.grey,
             blurRadius: 8,
             offset: const Offset(0, 2),
           ),
