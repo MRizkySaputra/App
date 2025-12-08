@@ -9,6 +9,8 @@ class CustomTextfield extends StatefulWidget{
   final TextEditingController? controller;
   final String? Function(String?)? validator;
   final void Function(String)? onChanged;
+  final String? initialValue;
+
   const CustomTextfield({
     super.key,
     required this.label,
@@ -17,7 +19,8 @@ class CustomTextfield extends StatefulWidget{
     this.isPassword = false,
     this.controller,
     this.validator,
-    this.onChanged
+    this.onChanged,
+    this.initialValue
     });
 
   @override
@@ -37,6 +40,7 @@ class _CustomTextfieldState extends State<CustomTextfield> {
       keyboardType: widget.keyboardType,
       validator: widget.validator,
       onChanged: widget.onChanged,
+      initialValue: widget.initialValue,
       style: AppTextStyle.withColor(
         AppTextStyle.bodyMedium,
         Theme.of(context).textTheme.bodyLarge!.color!,

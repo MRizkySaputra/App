@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "756360932763",
+    "project_id": "app-ayam-bakar-surabaya",
+    "storage_bucket": "app-ayam-bakar-surabaya.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:756360932763:android:c7a35a0a752ecb2bb5853e",
+        "android_client_info": {
+          "package_name": "com.example.app_abs"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "756360932763-9cecttqusfhfhsfmd3132m9fvcav19f6.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.app_abs",
+            "certificate_hash": "6ddf3ea2fb0d555c55898757fe2f8d3817ae9f83"
+          }
+        },
+        {
+          "client_id": "756360932763-dd6g6kegpl74gru2a5pr3putadr60ddj.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB7x1ZYOo629SBuq9CaT5OhfHvyXqYz6wQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "756360932763-dd6g6kegpl74gru2a5pr3putadr60ddj.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "756360932763-0cldv26tt6fm5fmpbsma61cs26fl1tmc.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.appAbs"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

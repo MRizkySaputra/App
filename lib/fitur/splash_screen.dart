@@ -1,27 +1,47 @@
 import 'package:app_abs/controllers/auth_controller.dart';
-import 'package:app_abs/fitur/main_screen.dart';
-import 'package:app_abs/fitur/onboarding_screen.dart';
-import 'package:app_abs/fitur/signin_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class SplashScreen extends StatelessWidget {
-  SplashScreen({super.key});
-  
+class SplashScreen extends StatefulWidget {
+  const SplashScreen({super.key});
+
+  @override
+  State<SplashScreen> createState() => _SplashScreenState();
+}
+
+class _SplashScreenState extends State<SplashScreen> {
   final AuthController authController = Get.find<AuthController>();
+
+  @override
+  // void initState() {
+  //   super.initState();
+  //   _initializeApp();
+  // }
+
+  // void _initializeApp() async {
+  //   await Future.delayed(const Duration(milliseconds: 2500));
+
+  //   if (authController.isFirstTime) {
+  //     Get.off(() => const OnboardingScreen());
+  //   } else if (authController.isLoggedIn) {
+  //     Get.off(() => const MainScreen());
+  //   } else {
+  //     Get.off(() => SignInScreen());
+  //   }
+  // }
 
   @override
   Widget build(BuildContext context) {
 
-    Future.delayed(const Duration(milliseconds: 2500), (){
-      if(authController.isFirstTime){
-        Get.off(()=> const OnboardingScreen());
-      }else if(authController.isLoggedIn){
-        Get.off(()=> const MainScreen());
-      }else{
-        Get.off(()=> SignInScreen());
-      }
-    });
+    // Future.delayed(const Duration(milliseconds: 2500), (){
+    //   if(authController.isFirstTime){
+    //     Get.off(()=> const OnboardingScreen());
+    //   }else if(authController.isLoggedIn){
+    //     Get.off(()=> const MainScreen());
+    //   }else{
+    //     Get.off(()=> SignInScreen());
+    //   }
+    // });
 
     return Scaffold(
       body: Container(
@@ -57,18 +77,6 @@ class SplashScreen extends StatelessWidget {
                         scale: value,
                         child: Container(
                           padding: const EdgeInsets.all(24),
-                          // decoration: BoxDecoration(
-                          //   color: Colors.white,
-                          //   shape: BoxShape.circle,
-                          //   boxShadow: [
-                          //     BoxShadow(
-                          //       color: Colors.black.withOpacity(0.1),
-                          //       blurRadius: 20,
-                          //       spreadRadius: 2,
-                          //       offset: const Offset(0, 4),
-                          //     ),
-                          //   ],
-                          // ),
                           child: Image.asset(
                             'assets/images/logoabs.png',
                             height: 180,

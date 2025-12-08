@@ -58,5 +58,4 @@ class AppTextStyle {
   static TextStyle withWeight(TextStyle style, FontWeight weight){
     return style.copyWith(fontWeight: weight);
   }
-
 }

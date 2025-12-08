@@ -2,12 +2,19 @@ import 'package:app_abs/utils/app_textstyles.dart';
 import 'package:flutter/material.dart';
 import 'package:app_abs/fitur/pesanan/models/order.dart';
 import 'package:get/get_utils/src/extensions/export.dart';
+import 'package:intl/intl.dart';
 
 class OrderCard extends StatelessWidget {
   final Order order;
   final VoidCallback onViewDetails;
 
   const OrderCard({super.key, required this.order, required this.onViewDetails});
+
+  static final currencyFormatter = NumberFormat.currency(
+    locale: 'id_ID',
+    symbol: 'Rp',
+    decimalDigits: 0,
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -20,7 +27,7 @@ class OrderCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
-            color: isDark? Colors.black : Colors.grey,
+            color: isDark ? Colors.black : Colors.grey,
             blurRadius: 8,
             offset: const Offset(0, 2),
           ),
@@ -57,10 +64,10 @@ class OrderCard extends StatelessWidget {
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        '${order.itemCount} items. \$${order.totalAmount.toStringAsFixed(2)}',
+                        '${order.itemCount} items. ${currencyFormatter.format(order.totalAmount)}',
                         style: AppTextStyle.withColor(
                           AppTextStyle.bodyMedium,
-                          isDark? Colors.grey[400]!:Colors.grey[600]!
+                          isDark ? Colors.grey[400]! : Colors.grey[600]!,
                         ),
                       ),
                       const SizedBox(height: 8),
@@ -83,7 +90,7 @@ class OrderCard extends StatelessWidget {
                 'View Details',
                 style: AppTextStyle.withColor(
                   AppTextStyle.buttonMedium,
-                  Theme.of(context).primaryColor,
+                  isDark? Colors.white : Theme.of(context).primaryColor,
                 ),
               ),
             ),
@@ -97,13 +104,13 @@ class OrderCard extends StatelessWidget {
     Color getStatusColor(){
       switch(type){
         case 'active':
-        return Colors.blue;
+          return Colors.blue;
         case 'completed':
-        return Colors.green;
+          return Colors.green;
         case 'cancelled':
-        return Colors.red;
+          return Colors.red;
         default:
-        return Colors.grey;
+          return Colors.grey;
       }
     }
     return Container(
@@ -119,7 +126,7 @@ class OrderCard extends StatelessWidget {
         type.capitalize!,
         style: AppTextStyle.withColor(
           AppTextStyle.bodySmall,
-          getStatusColor(),
+          Colors.white,
         ),
       ),
     );

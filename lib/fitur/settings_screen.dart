@@ -41,17 +41,17 @@ class SettingsScreen extends StatelessWidget {
             ),
             _buildSection(
               context, 'Notifikasi', [
-                _buildSwithTile(
+                _buildSwitchTile(
                 context,
                 'Pemberitahuan',
                 'Menerima pemberitahuan tentang pesanan dan promosi',
-                true,
+                false,
                 ),
               ],
             ),
             _buildSection(
               context, 'Notifikasi', [
-                _buildSwithTile(
+                _buildSwitchTile(
                 context,
                 'Notifikasi Email',
                 'Menerima pembaruan email tentang pesanan Anda',
@@ -148,14 +148,14 @@ class SettingsScreen extends StatelessWidget {
           trailing: Switch.adaptive(
             value: controller.isDarkMode,
             onChanged: (value)=> controller.toggleTheme(),
-            activeThumbColor: Theme.of(context).primaryColor,
-            activeTrackColor: Theme.of(context).primaryColor,
+            activeThumbColor: Color.fromARGB(255, 1, 67, 37),
+            activeTrackColor: Color.fromARGB(255, 66, 93, 81),
           ),
         ),
       ),
     );
   }
-  Widget _buildSwithTile(
+  Widget _buildSwitchTile(
     BuildContext context,
     String title,
     String subtitle,
@@ -196,8 +196,8 @@ class SettingsScreen extends StatelessWidget {
         trailing: Switch.adaptive(
           value: initialValue,
           onChanged: (value){},
-            activeThumbColor: Theme.of(context).primaryColor,
-            activeTrackColor: Theme.of(context).primaryColor,
+            activeThumbColor: Color.fromARGB(255, 1, 67, 37),
+            activeTrackColor: Color.fromARGB(255, 66, 93, 81),
         ),
       ),
     );
@@ -248,7 +248,7 @@ class SettingsScreen extends StatelessWidget {
         ),
         trailing: const Icon(Icons.chevron_right),
         onTap: () {
-          // handle navigation or action here
+          
         },
       ),
     );

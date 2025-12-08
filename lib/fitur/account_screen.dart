@@ -1,9 +1,10 @@
 import 'package:app_abs/controllers/auth_controller.dart';
 import 'package:app_abs/fitur/alamat%20pengiriman/shipping_address.dart';
+import 'package:app_abs/fitur/edit%20profile/view/screens/edit_profile.dart';
 import 'package:app_abs/fitur/pesanan/view/screens/myorder_screen.dart';
 import 'package:app_abs/utils/app_textstyles.dart';
 import 'package:app_abs/fitur/settings_screen.dart';
-import 'package:app_abs/fitur/signin_screen.dart';
+import 'package:app_abs/fitur/auth/signin_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -12,8 +13,8 @@ class AccountScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-  final screenSize = MediaQuery.of(context).size;
-  final isDark = Theme.of(context).brightness == Brightness.dark;
+    final screenSize = MediaQuery.of(context).size;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
       appBar: AppBar(
@@ -21,15 +22,15 @@ class AccountScreen extends StatelessWidget {
           'Account',
           style: AppTextStyle.withColor(
             AppTextStyle.h3,
-            isDark? Colors.white: Colors.black,
+            isDark ? Colors.white : Colors.black,
           ),
         ),
         actions: [
           IconButton(
-            onPressed: () => Get.to(()=> SettingsScreen()),
+            onPressed: () => Get.to(() => SettingsScreen()),
             icon: Icon(
               Icons.settings_outlined,
-              color: isDark? Colors.white : Colors.black,
+              color: isDark ? Colors.white : Colors.black,
             ),
           ),
         ],
@@ -46,14 +47,15 @@ class AccountScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildProfile(BuildContext context){
-    final isDark =  Theme.of(context).brightness == Brightness.dark;
+  Widget _buildProfile(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final AuthController authController = Get.find<AuthController>();
 
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
-        color: isDark? Colors.grey[850] : Colors.grey[100],
+        color: isDark ? Colors.grey[850] : Colors.grey[100],
         borderRadius: const BorderRadius.vertical(bottom: Radius.circular(24)),
       ),
       child: Column(
@@ -63,32 +65,31 @@ class AccountScreen extends StatelessWidget {
             backgroundImage: AssetImage('assets/images/avatar.jpg'),
           ),
           const SizedBox(height: 16),
-          Text(
-            'Miaw Miaw',
-            style: AppTextStyle.withColor(
-              AppTextStyle.h2,
-              Theme.of(context).textTheme.bodyLarge!.color!,
+          Obx(
+            () => Text(
+              authController.userName ?? 'User',
+              style: AppTextStyle.withColor(
+                AppTextStyle.h2,
+                Theme.of(context).textTheme.bodyLarge!.color!,
+              ),
             ),
           ),
+          
           const SizedBox(height: 4),
-          Text(
-            'miaw@gmail.com',
+          Obx(()=> Text(
+            authController.userEmail ?? '',
             style: AppTextStyle.withColor(
               AppTextStyle.bodyMedium,
-              isDark? Colors.grey[400]! : Colors.grey[600]!,
+              isDark ? Colors.grey[400]! : Colors.grey[600]!,
             ),
-          ),
+          ),),
+          
           const SizedBox(height: 16),
           OutlinedButton(
-            onPressed: (){},
+            onPressed: () => Get.to(() => const EditProfileScreen()),
             style: OutlinedButton.styleFrom(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 32,
-                vertical: 12
-              ),
-              side: BorderSide(
-                color: isDark? Colors.white70 : Colors.black12,
-              ),
+              padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 12),
+              side: BorderSide(color: isDark ? Colors.white70 : Colors.black12),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(12),
               ),
@@ -106,19 +107,19 @@ class AccountScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildMenu(BuildContext context){
+  Widget _buildMenu(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final menuItems = [
       {'icon': Icons.shopping_bag_outlined, 'title': 'Pesanan Saya'},
-      {'icon': Icons.location_on_outlined, 'title': 'Almat Pengantaran'},
+      {'icon': Icons.location_on_outlined, 'title': 'Alamat Pengiriman'},
       {'icon': Icons.help_center, 'title': 'Pusat Bantuan'},
-      {'icon': Icons.logout_outlined, 'title': 'Log Out'},
+      {'icon': Icons.logout_outlined, 'title': 'Keluar'},
     ];
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Column(
-        children: menuItems.map((items){
+        children: menuItems.map((items) {
           return Container(
             margin: const EdgeInsets.only(bottom: 8),
             decoration: BoxDecoration(
@@ -128,8 +129,8 @@ class AccountScreen extends StatelessWidget {
                 BoxShadow(
                   color: isDark ? Colors.black : Colors.grey,
                   blurRadius: 8,
-                  offset: const Offset(0,2),
-                )
+                  offset: const Offset(0, 2),
+                ),
               ],
             ),
             child: ListTile(
@@ -145,19 +146,17 @@ class AccountScreen extends StatelessWidget {
                 ),
               ),
               trailing: Icon(
-                Icons.chevron_right, 
+                Icons.chevron_right,
                 color: isDark ? Colors.grey[400] : Colors.grey[600],
               ),
               onTap: () {
-                if(items['title'] == 'Keluar'){
-                    _showLogoutDialog(context);
-                }else if (items['title'] == 'Pesanan Saya'){
-                  Get.to(()=> MyOrderScreen());
-                }else if (items['title'] == 'Alamat Pengiriman'){
-                  Get.to(()=> const ShippingAddress());
-                }else if (items['title'] == 'Help Center'){
-
-                }
+                if (items['title'] == 'Keluar') {
+                  _showLogoutDialog(context);
+                } else if (items['title'] == 'Pesanan Saya') {
+                  Get.to(() => MyOrderScreen());
+                } else if (items['title'] == 'Alamat Pengiriman') {
+                  Get.to(() => ShippingAddress());
+                } else if (items['title'] == 'Pusat Bantuan') {}
               },
             ),
           );
@@ -166,18 +165,16 @@ class AccountScreen extends StatelessWidget {
     );
   }
 
-  void _showLogoutDialog(BuildContext context){
+  void _showLogoutDialog(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    
+
     Get.dialog(
       AlertDialog(
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 24,
-          vertical: 20,  
+          vertical: 20,
         ),
         content: Column(
           mainAxisSize: MainAxisSize.min,
@@ -190,16 +187,16 @@ class AccountScreen extends StatelessWidget {
               ),
               child: Icon(
                 Icons.logout_rounded,
-                color: Theme.of(context).primaryColor,
+                color: Colors.white,
                 size: 32,
               ),
             ),
             const SizedBox(height: 8),
             Text(
-              'Apakah Anda yakin ingin logout?',
+              'Apakah Anda yakin ingin keluar?',
               style: AppTextStyle.withColor(
                 AppTextStyle.bodyMedium,
-                isDark? Colors.grey[400]! : Colors.grey[600]!,
+                isDark ? Colors.grey[400]! : Colors.grey[600]!,
               ),
             ),
             const SizedBox(height: 24),
@@ -207,7 +204,7 @@ class AccountScreen extends StatelessWidget {
               children: [
                 Expanded(
                   child: OutlinedButton(
-                    onPressed: ()=> Get.back(),
+                    onPressed: () => Get.back(),
                     style: OutlinedButton.styleFrom(
                       padding: const EdgeInsets.symmetric(vertical: 12),
                       side: BorderSide(
@@ -223,16 +220,50 @@ class AccountScreen extends StatelessWidget {
                         AppTextStyle.buttonMedium,
                         Theme.of(context).textTheme.bodyLarge!.color!,
                       ),
-                    )
+                    ),
                   ),
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(width: 16),
                 Expanded(
                   child: ElevatedButton(
-                    onPressed: (){
-                      final AuthController authController = Get.find<AuthController>();
-                      authController.login();
-                      Get.offAll(()=> SignInScreen());
+                    onPressed: () async {
+                      final AuthController authController =
+                          Get.find<AuthController>();
+                      Get.dialog(
+                        const Center(child: CircularProgressIndicator()),
+                        barrierDismissible: false,
+                      );
+                      try {
+                        final result = await authController.signOut();
+                        Get.back();
+                        if (result.success) {
+                          Get.snackbar(
+                            'Success',
+                            result.message,
+                            snackPosition: SnackPosition.BOTTOM,
+                            backgroundColor: Colors.green,
+                            colorText: Colors.white,
+                          );
+                          Get.offAll(() => SignInScreen());
+                        } else {
+                          Get.snackbar(
+                            'Error',
+                            result.message,
+                            snackPosition: SnackPosition.BOTTOM,
+                            backgroundColor: Colors.red,
+                            colorText: Colors.white,
+                          );
+                        }
+                      } catch (e) {
+                        Get.back();
+                        Get.snackbar(
+                          'Error',
+                          'An unexpected error accured. Please try again.',
+                          snackPosition: SnackPosition.BOTTOM,
+                          backgroundColor: Colors.red,
+                          colorText: Colors.white,
+                        );
+                      }
                     },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Theme.of(context).primaryColor,
@@ -251,14 +282,14 @@ class AccountScreen extends StatelessWidget {
                         AppTextStyle.buttonMedium,
                         Colors.white,
                       ),
-                    )
+                    ),
                   ),
                 ),
               ],
             ),
           ],
         ),
-      )
+      ),
     );
   }
 }

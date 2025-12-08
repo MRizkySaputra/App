@@ -1,8 +1,10 @@
-import 'package:app_abs/controllers/auth_controller.dart';
 import 'package:app_abs/utils/app_textstyles.dart';
-import 'package:app_abs/fitur/signin_screen.dart';
+import 'package:app_abs/fitur/auth/signin_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
+
+const String ONBOARDING_KEY = 'has_seen_onboarding';
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
@@ -30,13 +32,12 @@ class _OnboardingScreenState extends State<OnboardingScreen>{
       description: 'Leave a review, check for special promos, and find the nearest location; we serve you better.', 
       title: 'Connect with Ayam Bakar Surabaya', 
       image: 'assets/images/intro2.png',
-    ),    
+    ), 	
   ];
 
   void _handleGetStarted(){
-    final AuthController authController = Get.find<AuthController>();
-    authController.setFirstTimeDone();
-    Get.off(()=> SignInScreen());
+    GetStorage().write(ONBOARDING_KEY, true);
+    Get.offAll(()=> SignInScreen());
   }
 
   @override
@@ -72,7 +73,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>{
                   ),
                   const SizedBox(height: 16),
                   Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 32),
+                    padding: const EdgeInsets.symmetric(horizontal: 32),
                     child: Text(
                       _items[index].description,
                       textAlign: TextAlign.center,
@@ -95,8 +96,8 @@ class _OnboardingScreenState extends State<OnboardingScreen>{
               children: List.generate(
                 _items.length,
                 (index)=> AnimatedContainer(
-                  duration: Duration(microseconds: 300),
-                  margin: EdgeInsets.symmetric(horizontal: 4),
+                  duration: const Duration(milliseconds: 300), // Durasi harus > 0
+                  margin: const EdgeInsets.symmetric(horizontal: 4),
                   height: 8,
                   width: _currentPage == index ? 24 : 8,
                   decoration: BoxDecoration(
@@ -119,16 +120,16 @@ class _OnboardingScreenState extends State<OnboardingScreen>{
                 TextButton(
                   onPressed: ()=> _handleGetStarted(),
                   child: Text(
-                    'Skip',
+                    'Lewati',
                     style: AppTextStyle.withColor(AppTextStyle.buttonMedium,
-                        isDark ? Colors.grey[400]! : Colors.grey[600]!
+                    isDark ? Colors.grey[400]! : Colors.grey[600]!
                     ),
                   ),
                 ),
                 ElevatedButton(onPressed: (){
                   if (_currentPage < _items.length - 1){
                     _pageController.nextPage(
-                      duration: Duration(milliseconds: 300), 
+                      duration: const Duration(milliseconds: 300), 
                       curve: Curves.easeInOut
                     );
                   } else {
@@ -146,7 +147,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>{
                   )
                 ),
                 child: Text(
-                  _currentPage < _items.length -1 ? 'Next' : "Get Stated",
+                  _currentPage < _items.length -1 ? 'Lanjut' : "Mulai",
                   style: AppTextStyle.withColor(
                     AppTextStyle.buttonMedium, 
                   Colors.white),

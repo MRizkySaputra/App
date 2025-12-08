@@ -34,7 +34,7 @@ class NotificationScreen extends StatelessWidget {
           TextButton(
             onPressed: (){},
             child: Text(
-              'Tandai semua sebagai dibaca',
+              'Tandai telah dibaca',
               style: AppTextStyle.withColor(
                 AppTextStyle.bodyMedium,
                 Theme.of(context).primaryColor,

@@ -2,6 +2,7 @@ import 'package:app_abs/utils/app_textstyles.dart';
 import 'package:app_abs/fitur/widgets/filterbottom_sheet.dart';
 import 'package:app_abs/fitur/widgets/menu_grid.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 class AllMenuScreen extends StatelessWidget {
   const AllMenuScreen({super.key});
@@ -14,33 +15,33 @@ class AllMenuScreen extends StatelessWidget {
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
         leading: IconButton(
-          onPressed: (){},
+          onPressed: () => Get.back(),
           icon: Icon(
             Icons.arrow_back_ios,
-            color: isDark? Colors.white : Colors.black,
+            color: isDark ? Colors.white : Colors.black,
           ),
         ),
         title: Text(
-          'All Menu',
+          'Semua Menu',
           style: AppTextStyle.withColor(
             AppTextStyle.h3,
-            isDark? Colors.white : Colors.black,
+            isDark ? Colors.white : Colors.black,
           ),
         ),
         actions: [
           IconButton(
-            onPressed: (){},
+            onPressed: () {},
             icon: Icon(
               Icons.search,
-              color: isDark? Colors.white : Colors.black,
+              color: isDark ? Colors.white : Colors.black,
             ),
           ),
-
+          
           IconButton(
-            onPressed: ()=> FilterBottomSheet.show(context),
+            onPressed: () => FilterBottomSheet.show(context),
             icon: Icon(
               Icons.filter_list,
-              color: isDark? Colors.white : Colors.black,
+              color: isDark ? Colors.white : Colors.black,
             ),
           ),
         ],

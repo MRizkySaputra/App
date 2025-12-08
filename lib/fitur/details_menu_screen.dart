@@ -3,15 +3,14 @@ import 'package:flutter/material.dart';
 import 'package:app_abs/utils/app_textstyles.dart';
 import 'package:intl/intl.dart';
 
-
 class DetailsMenuScreen extends StatelessWidget {
   final Menu menu;
-  const DetailsMenuScreen ({super.key, required this.menu});
+  const DetailsMenuScreen({super.key, required this.menu});
 
   static final currencyFormatter = NumberFormat.currency(
-    locale: 'id_ID', 
-    symbol: 'Rp',     
-    decimalDigits: 0, // Mengasumsikan harga adalah integer (misal: 12340)
+    locale: 'id_ID',
+    symbol: 'Rp',
+    decimalDigits: 0,
   );
 
   @override
@@ -24,30 +23,25 @@ class DetailsMenuScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          onPressed: ()=> Navigator.pop(context),
+          onPressed: () => Navigator.pop(context),
           icon: Icon(
             Icons.arrow_back,
-            color: isDark? Colors.white : Colors.black,
+            color: isDark ? Colors.white : Colors.black,
           ),
         ),
         title: Text(
           'Details',
           style: AppTextStyle.withColor(
             AppTextStyle.h3,
-            isDark? Colors.white : Colors.black
+            isDark ? Colors.white : Colors.black,
           ),
         ),
         actions: [
           IconButton(
-            onPressed: ()=> 
-            (
-              context,
-              menu.name,
-              menu.description,
-            ),
+            onPressed: () => (context, menu.name, menu.description),
             icon: Icon(
               Icons.share,
-              color: isDark? Colors.white : Colors.black,
+              color: isDark ? Colors.white : Colors.black,
             ),
           ),
         ],
@@ -59,8 +53,8 @@ class DetailsMenuScreen extends StatelessWidget {
             Stack(
               children: [
                 AspectRatio(
-                  aspectRatio: 16/9,
-                  child: Image.asset(
+                  aspectRatio: 16 / 9,
+                  child: Image.network(
                     menu.imageUrl,
                     width: double.infinity,
                     fit: BoxFit.cover,
@@ -68,20 +62,12 @@ class DetailsMenuScreen extends StatelessWidget {
                 ),
                 Positioned(
                   child: IconButton(
-                    onPressed: (){},
-                    icon: Icon(
-                      menu.isFavorite
-                      ? Icons.favorite
-                      : Icons.favorite_border,
-                      color: menu.isFavorite
-                      ? Theme.of(context).primaryColor
-                      : (isDark? Colors.white : Colors.black),
-                    ),
+                    onPressed: () {},
+                    icon: Icon(Icons.favorite_border, color: Colors.white),
                   ),
                 ),
               ],
             ),
-
             Padding(
               padding: EdgeInsets.all(screenWidth * 0.04),
               child: Column(
@@ -99,12 +85,53 @@ class DetailsMenuScreen extends StatelessWidget {
                           ),
                         ),
                       ),
-                      Text(
-                        'Price: ${currencyFormatter.format(menu.price)}',
-                        style: AppTextStyle.withColor(
-                          AppTextStyle.h3,
-                          Theme.of(context).textTheme.headlineMedium!.color!,
-                        ),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          Text(
+                            currencyFormatter.format(menu.price),
+                            style: AppTextStyle.withColor(
+                              AppTextStyle.h3,
+                              Theme.of(
+                                context,
+                              ).textTheme.headlineMedium!.color!,
+                            ),
+                          ),
+                          if (menu.oldPrice != null &&
+                              menu.oldPrice! > menu.price) ...[
+                            const SizedBox(height: 4),
+                            Text(
+                              currencyFormatter.format(menu.oldPrice),
+                              style:
+                                  AppTextStyle.withColor(
+                                    AppTextStyle.bodySmall,
+                                    isDark
+                                        ? Colors.grey[400]!
+                                        : Colors.grey[600]!,
+                                  ).copyWith(
+                                    decoration: TextDecoration.lineThrough,
+                                  ),
+                            ),
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 6,
+                                vertical: 2,
+                              ),
+                              decoration: BoxDecoration(
+                                color: Theme.of(context).primaryColor,
+                                borderRadius: BorderRadius.circular(4),
+                              ),
+                              child: Text(
+                                '${(((menu.oldPrice! - menu.price) / menu.oldPrice!) * 100).round()}% OFF',
+                                style: const TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ],
                       ),
                     ],
                   ),
@@ -132,7 +159,7 @@ class DetailsMenuScreen extends StatelessWidget {
                     ),
                   ),
                 ],
-              ), 
+              ),
             ),
           ],
         ),
@@ -144,13 +171,13 @@ class DetailsMenuScreen extends StatelessWidget {
             children: [
               Expanded(
                 child: OutlinedButton(
-                  onPressed: (){},
+                  onPressed: () {},
                   style: OutlinedButton.styleFrom(
                     padding: EdgeInsets.symmetric(
                       vertical: screenHeight * 0.02,
                     ),
                     side: BorderSide(
-                      color: isDark? Colors.white70 : Colors.black,
+                      color: isDark ? Colors.white70 : Colors.black,
                     ),
                   ),
                   child: Text(
@@ -165,7 +192,7 @@ class DetailsMenuScreen extends StatelessWidget {
               SizedBox(width: screenWidth * 0.04),
               Expanded(
                 child: ElevatedButton(
-                  onPressed: (){},
+                  onPressed: () {},
                   style: ElevatedButton.styleFrom(
                     padding: EdgeInsets.symmetric(
                       vertical: screenHeight * 0.02,

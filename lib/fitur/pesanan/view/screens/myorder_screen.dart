@@ -32,9 +32,9 @@ class MyOrderScreen extends StatelessWidget {
             ),
           ),
           bottom: TabBar(
-            labelColor: Theme.of(context).primaryColor,
+            labelColor: isDark? Colors.white : Theme.of(context).primaryColor,
             unselectedLabelColor: isDark? Colors.grey[400] : Colors.grey[600],
-            indicatorColor: Theme.of(context).primaryColor,
+            indicatorColor: isDark? Colors.white : Theme.of(context).primaryColor,
             tabs: const [
               Tab(text: 'Active'),
               Tab(text: 'Completed'),

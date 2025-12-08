@@ -1,8 +1,8 @@
 import 'package:app_abs/controllers/auth_controller.dart';
 import 'package:app_abs/utils/app_textstyles.dart';
-import 'package:app_abs/fitur/forgetpassword_screen.dart';
+import 'package:app_abs/fitur/auth/forgetpassword_screen.dart';
 import 'package:app_abs/fitur/main_screen.dart';
-import 'package:app_abs/fitur/signup_screen.dart';
+import 'package:app_abs/fitur/auth/signup_screen.dart';
 import 'package:app_abs/fitur/widgets/custom_textfield.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -137,25 +137,52 @@ class SignInScreen extends StatelessWidget {
 
               SizedBox(height: 20),
               Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    InkWell(
-                      onTap: () {},
-                      borderRadius: BorderRadius.circular(12),
-                      child: Container(
-                        padding: const EdgeInsets.all(10),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(12),
-                          color: const Color.fromARGB(255, 1, 67, 37), 
-                        ),
-                        child: Image.asset(
-                          'assets/images/google.png',
-                          height: 40,
-                        ),
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  InkWell(
+                    onTap: () async {
+                      final AuthController authController =
+                          Get.find<AuthController>();
+                      Get.dialog(
+                        const Center(child: CircularProgressIndicator()),
+                        barrierDismissible: false,
+                      );
+                      final result = await authController.signInWithGoogle();
+                      Get.back();
+                      if (result.success) {
+                        Get.snackbar(
+                          'Success',
+                          result.message,
+                          snackPosition: SnackPosition.BOTTOM,
+                          backgroundColor: Colors.green,
+                          colorText: Colors.white,
+                        );
+                        Get.offAll(() => const MainScreen());
+                      } else {
+                        Get.snackbar(
+                          'Error',
+                          result.message,
+                          snackPosition: SnackPosition.BOTTOM,
+                          backgroundColor: Colors.red,
+                          colorText: Colors.white,
+                        );
+                      }
+                    },
+                    borderRadius: BorderRadius.circular(12),
+                    child: Container(
+                      padding: const EdgeInsets.all(10),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(12),
+                        color: const Color.fromARGB(255, 1, 67, 37),
+                      ),
+                      child: Image.asset(
+                        'assets/images/google.png',
+                        height: 40,
                       ),
                     ),
-                  ],
-                ),
+                  ),
+                ],
+              ),
 
               const SizedBox(height: 24),
               Row(
@@ -187,9 +214,77 @@ class SignInScreen extends StatelessWidget {
     );
   }
 
-  void _handleSignIn() {
+  void _handleSignIn() async {
+    if (_emailController.text.trim().isEmpty) {
+      Get.snackbar(
+        'Error',
+        'Please enter your email',
+        snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: Colors.red,
+        colorText: Colors.white,
+      );
+      return;
+    }
+    if (_passwordController.text.isEmpty) {
+      Get.snackbar(
+        'Error',
+        'Please enter your password',
+        snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: Colors.red,
+        colorText: Colors.white,
+      );
+      return;
+    }
+    if (!GetUtils.isEmail(_emailController.text.trim())) {
+      Get.snackbar(
+        'Error',
+        'Please enter a valid email address',
+        snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: Colors.red,
+        colorText: Colors.white,
+      );
+      return;
+    }
     final AuthController authController = Get.find<AuthController>();
-    authController.login();
-    Get.offAll(() => const MainScreen());
+    Get.dialog(
+      const Center(child: CircularProgressIndicator()),
+      barrierDismissible: false,
+    );
+    try {
+      final result = await authController.signIn(
+        email: _emailController.text.trim(),
+        password: _passwordController.text,
+      );
+
+      Get.back();
+      if (result.success) {
+        Get.snackbar(
+          'Success',
+          result.message,
+          snackPosition: SnackPosition.BOTTOM,
+          backgroundColor: Colors.green,
+          colorText: Colors.white,
+        );
+
+        Get.offAll(() => const MainScreen());
+      } else {
+        Get.snackbar(
+          'Error',
+          result.message,
+          snackPosition: SnackPosition.BOTTOM,
+          backgroundColor: Colors.red,
+          colorText: Colors.white,
+        );
+      }
+    } catch (e) {
+      Get.back(); //
+      Get.snackbar(
+        'Error',
+        'An unexpected error occurred. Please try again', //
+        snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: Colors.red,
+        colorText: Colors.white,
+      );
+    }
   }
 }

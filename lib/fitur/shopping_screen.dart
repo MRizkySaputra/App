@@ -1,20 +1,25 @@
+import 'package:app_abs/controllers/menu_controllers.dart';
 import 'package:app_abs/utils/app_textstyles.dart';
-import 'package:app_abs/fitur/widgets/category.dart';
+import 'package:app_abs/fitur/widgets/widget_category.dart';
 import 'package:app_abs/fitur/widgets/filterbottom_sheet.dart';
 import 'package:app_abs/fitur/widgets/menu_grid.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 class ShoppingScreen extends StatelessWidget {
   const ShoppingScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    if (!Get.isRegistered<MenuControllers>()) {
+      Get.put(MenuControllers());
+    }
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          'Shopping',
+          'Belanja',
           style: AppTextStyle.withColor(
             AppTextStyle.h3,
             isDark? Colors.white : Colors.black,

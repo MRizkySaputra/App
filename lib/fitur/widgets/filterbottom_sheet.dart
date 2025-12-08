@@ -1,5 +1,4 @@
 import 'package:app_abs/utils/app_textstyles.dart';
-// import 'package:app_abs/view/widgets/category.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -18,133 +17,135 @@ class FilterBottomSheet {
       builder: (context)=> StatefulBuilder(
         builder: (context, setState) => Container(
           padding: const EdgeInsets.all(24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    'Filter Menu',
-                    style: AppTextStyle.withColor(
-                      AppTextStyle.h3,
-                      Theme.of(context).textTheme.bodyLarge!.color!,
+          child: SingleChildScrollView( 
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      'Filter Menu',
+                      style: AppTextStyle.withColor(
+                        AppTextStyle.h3,
+                        Theme.of(context).textTheme.bodyLarge!.color!,
+                      ),
                     ),
-                  ),
-                  IconButton(
-                    icon: Icon(
-                      Icons.close,
-                      color: isDark? Colors.white : Colors.black,
+                    IconButton(
+                      icon: Icon(
+                        Icons.close,
+                        color: isDark? Colors.white : Colors.black,
+                      ),
+                      onPressed: ()=> Get.back(),
                     ),
-                    onPressed: ()=> Get.back(),
-                  ),
-                ],
-              ),
-
-              const SizedBox(height: 24),
-              Text(
-                'Price Range',
-                style: AppTextStyle.withColor(
-                  AppTextStyle.h3,
-                  Theme.of(context).textTheme.bodyLarge!.color!,
+                  ],
                 ),
-              ),
-              const SizedBox(height: 24),
-              Row(
-                children: [
-                  Expanded(
-                    child: TextField(
-                      decoration: InputDecoration(
-                        hintText: 'Min',
-                        prefixText: '\$',
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
-                          borderSide: BorderSide(
-                            color: 
-                            isDark? Colors.grey[700]! : Colors.grey[300]!,
+
+                const SizedBox(height: 24),
+                Text(
+                  'Price Range',
+                  style: AppTextStyle.withColor(
+                    AppTextStyle.h3,
+                    Theme.of(context).textTheme.bodyLarge!.color!,
+                  ),
+                ),
+                const SizedBox(height: 24),
+                Row(
+                  children: [
+                    Expanded(
+                      child: TextField(
+                        decoration: InputDecoration(
+                          hintText: 'Min',
+                          prefixText: 'Rp',
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(12),
+                            borderSide: BorderSide(
+                              color: 
+                              isDark? Colors.grey[700]! : Colors.grey[300]!,
+                            ),
                           ),
                         ),
+                        keyboardType: TextInputType.number,
                       ),
-                      keyboardType: TextInputType.number,
                     ),
-                  ),
-                  const SizedBox(width: 16),
-                  Expanded(
-                    child: TextField(
-                      decoration: InputDecoration(
-                        hintText: 'Max',
-                        prefixText: '\$',
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
-                          borderSide: BorderSide(
-                            color: 
-                            isDark? Colors.grey[700]! : Colors.grey[300]!,
+                    const SizedBox(width: 16),
+                    Expanded(
+                      child: TextField(
+                        decoration: InputDecoration(
+                          hintText: 'Max',
+                          prefixText: 'Rp',
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(12),
+                            borderSide: BorderSide(
+                              color: 
+                              isDark? Colors.grey[700]! : Colors.grey[300]!,
+                            ),
                           ),
                         ),
+                        keyboardType: TextInputType.number,
                       ),
-                      keyboardType: TextInputType.number,
                     ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 24),
-              Text(
-                'Kategori',
-                style: AppTextStyle.withColor(
-                  AppTextStyle.h3,
-                  Theme.of(context).textTheme.bodyLarge!.color!,
+                  ],
                 ),
-              ),
-              const SizedBox(height: 16),
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: [
-                  'Semua',
-                  'Ayam',
-                  'Ikan',
-                  'Minuman',
-                  'Pelengkap',
-                ]
-                .map((category) => FilterChip(
-                  label: Text(category),
-                  selected: category == 'Semua',
-                  onSelected: (selected){},
-                  backgroundColor: Theme.of(context).cardColor,
-                  selectedColor: Theme.of(context).primaryColor,
-                  labelStyle: AppTextStyle.withColor(
-                    AppTextStyle.bodyMedium,
-                    category == 'Semua'
-                    ? Theme.of(context).primaryColor
-                    : Theme.of(context).textTheme.bodyLarge!.color!,
-                  ),
-                ))
-                .toList(),
-              ),
-              const SizedBox(height: 24),
-              SizedBox(
-                width: double.infinity,
-                child: ElevatedButton(
-                  onPressed: () => Get.back(),
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Theme.of(context).primaryColor,
-                    padding: const EdgeInsets.symmetric(vertical: 16),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-
-                    ),
-                  ),
-                  child: Text(
-                    'Apply Filter',
-                    style: AppTextStyle.withColor(
-                      AppTextStyle.buttonMedium,
-                      Colors.white,
-                    ),
+                const SizedBox(height: 24),
+                Text(
+                  'Kategori',
+                  style: AppTextStyle.withColor(
+                    AppTextStyle.h3,
+                    Theme.of(context).textTheme.bodyLarge!.color!,
                   ),
                 ),
-              ),
-            ],
+                const SizedBox(height: 16),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    'Semua',
+                    'Ayam',
+                    'Ikan',
+                    'Minuman',
+                    'Pelengkap',
+                  ]
+                  .map((category) => FilterChip(
+                    label: Text(category),
+                    selected: category == 'Semua',
+                    onSelected: (selected){
+                    },
+                    backgroundColor: Theme.of(context).cardColor,
+                    selectedColor: Theme.of(context).primaryColor,
+                    labelStyle: AppTextStyle.withColor(
+                      AppTextStyle.bodyMedium,
+                      category == 'Semua'
+                      ? Colors.white
+                      : Theme.of(context).textTheme.bodyLarge!.color!,
+                    ),
+                  ))
+                  .toList(),
+                ),
+                const SizedBox(height: 24),
+                SizedBox(
+                  width: double.infinity,
+                  child: ElevatedButton(
+                    onPressed: () => Get.back(),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Theme.of(context).primaryColor,
+                      padding: const EdgeInsets.symmetric(vertical: 16),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                    child: Text(
+                      'Apply Filter',
+                      style: AppTextStyle.withColor(
+                        AppTextStyle.buttonMedium,
+                        Colors.white,
+                      ),
+                    ),
+                  ),
+                ),
+                SizedBox(height: MediaQuery.of(context).padding.bottom > 0 ? MediaQuery.of(context).padding.bottom : 0),
+              ],
+            ),
           ),
         ),
       ),
